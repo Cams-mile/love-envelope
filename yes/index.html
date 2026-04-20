@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💚</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(135deg, #c7f9cc, #80ed99, #57cc99);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Quicksand', sans-serif;
+}
+
+/* Pages */
+.page {
+    display: none;
+    width: 90%;
+    max-width: 420px;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+}
+
+.page.active {
+    display: block;
+}
+
+/* ENVELOPE */
+.envelope {
+    position: relative;
+    width: 260px;
+    height: 170px;
+    background: linear-gradient(135deg, #2d6a4f, #40916c);
+    border-radius: 12px;
+    margin: auto;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    transition: 0.4s;
+}
+
+/* glow effect */
+.envelope.glow {
+    box-shadow: 0 0 25px #b7e4c7, 0 0 50px #74c69d;
+}
+
+/* flap */
+.flap {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1b4332, #2d6a4f);
+    clip-path: polygon(0 0, 50% 65%, 100% 0);
+    transform-origin: top;
+    transition: 0.6s ease;
+}
+
+/* letter */
+.letter {
+    position: absolute;
+    width: 90%;
+    height: 120%;
+    background: white;
+    top: 20px;
+    left: 5%;
+    border-radius: 10px;
+    transition: 0.6s ease;
+}
+
+/* open animation */
+.envelope.open .flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.open .letter {
+    transform: translateY(-60px);
+}
+
+/* text */
+h1 {
+    color: #1b4332;
+    font-family: 'Pacifico', cursive;
+}
+
+p {
+    color: #344e41;
+    line-height: 1.8;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 30px;
+    background: #2d6a4f;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #1b4332;
+    transform: scale(1.05);
+}
+
+.envelope {
+    position: relative;
+    width: 260px;
+    height: 170px;
+    margin: auto;
+    background: linear-gradient(135deg, #2d6a4f, #40916c);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    cursor: pointer;
+}
+
+/* top flap */
+.flap {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #1b4332;
+    clip-path: polygon(0 0, 50% 60%, 100% 0);
+}
+
+/* inner paper */
+.letter {
+    position: absolute;
+    width: 90%;
+    height: 120%;
+    background: white;
+    top: 20px;
+    left: 5%;
+    border-radius: 10px;
+}
+
+/* hearts */
+.heart {
+    position: fixed;
+    font-size: 20px;
+    color: #ff4d6d;
+    animation: floatUp 3s linear forwards;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-200px);
+        opacity: 0;
+    }
+}
+
+/* sparkles */
+.sparkle {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    animation: sparkle 1s linear forwards;
+}
+
+@keyframes sparkle {
+    from {opacity: 1; transform: scale(1);}
+    to {opacity: 0; transform: scale(2);}
+}
+
+/* 🌿 SOFTER ANIMATED BACKGROUND */
+body {
+    background: linear-gradient(135deg, #b7e4c7, #95d5b2, #74c69d);
+    background-size: 300% 300%;
+    animation: bgFlow 8s ease infinite;
+}
+
+@keyframes bgFlow {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* 💌 MAKE CARD FEEL MORE “BREATHING” */
+.page {
+    animation: fade 0.8s ease, floatCard 4s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+    0% {transform: translateY(0px);}
+    50% {transform: translateY(-6px);}
+    100% {transform: translateY(0px);}
+}
+
+/* 💚 ENVELOPE FEELS MORE ALIVE */
+.envelope {
+    transition: 0.5s ease;
+}
+
+.envelope:hover {
+    transform: scale(1.03);
+}
+
+/* 💖 BUTTON FEELS SOFTER & CUTER */
+button {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+button:hover {
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+/* ✨ TEXT FEELS MORE ROMANTIC */
+p {
+    letter-spacing: 0.3px;
+}
+
+/* 💫 GLOWING HEART EFFECT */
+.heart {
+    text-shadow: 0 0 10px rgba(255,255,255,0.8);
+}
+
+/* 🌸 SPARKLE SOFTER */
+.sparkle {
+    box-shadow: 0 0 8px white;
+}
+
+
+</style>
+</head>
+
+<body>
+
+
+   <!-- PAGE 0 (ONLY ENVELOPE) -->
+<div class="page active">
+
+    <div class="envelope" onclick="nextPage()">
+
+        <div class="flap"></div>
+        <div class="letter"></div>
+
+    </div>
+
+</div>
+    
+
+<!-- PAGE 1 -->
+<div class="page">
+    <h1>Hi 💚</h1>
+    <p>
+        I just want you to read this slowly...<br><br>
+        Because every word here is something I truly feel.
+    </p>
+    <button onclick="nextPage()">Next ➡️</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+    <h1>To JO 💌</h1>
+    <p>
+        I didn’t expect that someone like you would come into my life...<br><br>
+        But you did, and everything started to feel different.<br><br>
+        You make my days brighter, even in the simplest ways.
+    </p>
+    <button onclick="nextPage()">Next ➡️</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+    <h1>💚</h1>
+    <p>
+        I thank God for letting our paths cross.<br><br>
+        Out of all the people in this world,  
+        somehow, we found each other.<br><br>
+        And that means so much to me.
+    </p>
+    <button onclick="nextPage()">Next ➡️</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+    <h1>💚</h1>
+    <p>
+        Little by little, you became special to me...<br><br>
+        Not just someone I talk to,  
+        but someone I care about deeply.<br><br>
+        And now, I’m ready to be honest with you.
+    </p>
+    <button onclick="nextPage()">Next ➡️</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page">
+    <h1>So... 🥺</h1>
+    <p>Can I finally say this?</p>
+    <button onclick="nextPage()">Next ➡️</button>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page">
+    <h1>💚✨</h1>
+    <p>
+        I love you... and I’m so happy to say yes to you 🥺💖<br><br>
+        Thank you for coming into my life.<br><br>
+        Let’s take this step together, forever.
+    </p>
+    <button onclick="nextPage()">Last ➡️</button>
+</div>
+
+<!-- PAGE 7 -->
+<div class="page">
+    <h1>💌</h1>
+    <p class="final-text">
+        Officially Yours 💚🥺<br><br>
+        
+    </p>
+</div>
+
+<script>
+let currentPage = 0;
+const pages = document.querySelectorAll(".page");
+
+function nextPage() {
+    pages[currentPage].classList.remove("active");
+    currentPage++;
+    pages[currentPage].classList.add("active");
+}
+
+/* ENVELOPE OPEN */
+function openEnvelope() {
+    const env = document.getElementById("envelope");
+    const music = document.getElementById("music");
+
+    env.classList.add("open");
+    env.classList.add("glow");
+
+    music.play();
+
+    startHearts();
+    startSparkles();
+
+    setTimeout(() => {
+        nextPage();
+    }, 1200);
+}
+
+/* HEARTS */
+function startHearts() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💚";
+
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = "90%";
+
+        heart.style.fontSize = (14 + Math.random() * 12) + "px";
+        heart.style.opacity = 0.7 + Math.random() * 0.3;
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 3500);
+    }, 250);
+}
+
+/* SPARKLES */
+function startSparkles() {
+    setInterval(() => {
+        let sparkle = document.createElement("div");
+        sparkle.className = "sparkle";
+        sparkle.style.left = Math.random() * window.innerWidth + "px";
+        sparkle.style.top = Math.random() * window.innerHeight + "px";
+        document.body.appendChild(sparkle);
+
+        setTimeout(() => sparkle.remove(), 1000);
+    }, 100);
+}
+</script>
+
+</body>
+</html>
